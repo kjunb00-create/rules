@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>클래스병원 규정집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f6f9,#0f1422);--card:light-dark(#fff,#18203a);--ink:light-dark(#1b2233,#e6e9f2);--mute:light-dark(#5f6880,#9aa3bb);--navy:#1d2f63;--navy2:light-dark(#e7ebf5,#24305a);--line:light-dark(#dde1ea,#2c375c);--acc:#c8963e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input{font:inherit}
+.scroll{overflow-x:auto}html{scroll-padding-top:120px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#0f1b3d;color:#fff;position:sticky;top:0;z-index:5;border-bottom:2px solid var(--acc)}
+.top .in{max-width:1240px;margin:auto;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:#fff;flex:none}
+.brand img{border-radius:50%;background:#fff;flex:none}
+.bt{display:flex;flex-direction:column;line-height:1.25}.brand b{font-size:20px;letter-spacing:-.02em}.bt>span{font-size:11px;letter-spacing:.08em;color:var(--acc)}
+.sr{flex:1 1 260px;display:flex;background:#fff;border-radius:10px;overflow:hidden}
+.sr input{flex:1;border:0;padding:11px 14px;font-size:16px;color:#1b2233;background:#fff;outline:none}
+.sr button{border:0;background:var(--acc);color:#1b2233;font-weight:700;padding:0 18px;cursor:pointer;min-height:44px}
+.sr:focus-within{box-shadow:0 0 0 3px var(--acc)}
+</style>
+<header class="top"><div class="in">
+<a class="brand" href="#home"><img src="img/logo-s.png" alt="" width="40" height="40"><span class="bt"><b>클래스병원 규정집</b><span>CLASS HOSPITAL · 총무팀 관리</span></span></a>
+<form class="sr" id="sf" role="search"><input id="q" type="search" placeholder="규정명이나 내용으로 찾기 (예: 정전, 방화순찰, 회의체)" aria-label="규정 검색"><button>검색</button></form>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:auto;padding:24px 20px 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+.side h2{font-size:13px;color:var(--mute);margin:0 0 8px;font-weight:500}
+.chs{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.chs a{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:8px;text-decoration:none;font-size:15px}
+.chs a:hover{background:var(--navy2)}.chs a.on{background:var(--navy);color:#fff}
+.chs a.none{color:var(--mute)}.chs em{font-style:normal;font-size:13px;opacity:.8}
+.note{margin-top:20px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+</style>
+<div class="wrap">
+<nav class="side" aria-label="장 목록"><h2>인증기준 장별 보기</h2><ul class="chs" id="chs"></ul>
+<p class="note">규정 문의: 총무팀<br>최종 갱신 <span id="upd"></span></p></nav>
+<main id="main" tabindex="-1"></main>
+</div>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 45%,#2a3f80 0,#16255a 38%,#0f1b3d 75%);color:#fff;border-radius:18px;padding:38px 34px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);padding:28px 22px}.emb{order:-1;justify-self:start}.emb img{width:110px!important}}
+.hero .eye{font-size:12px;letter-spacing:.32em;color:var(--acc);font-weight:700;margin:0 0 14px}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:0 0 14px;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p.d{margin:0;opacity:.85;max-width:30em}
+.stats{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.stats div{border-left:2px solid var(--acc);padding-left:12px}
+.stats b{display:block;font-size:28px;line-height:1.1}.stats span{font-size:13px;opacity:.75}
+.emb{justify-self:center;position:relative}
+.emb::before{content:"";position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle,rgba(200,150,62,.35),rgba(200,150,62,0) 70%)}
+.emb img{position:relative;width:220px;height:auto;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.steps b{display:block;color:light-dark(var(--navy),var(--acc));font-size:13px;letter-spacing:.06em;margin-bottom:2px}
+.chh{font-size:15px;margin:22px 0 10px;color:var(--mute);font-weight:500}.chh a{text-decoration:none}.chh a:hover{color:var(--ink)}
+.notice{margin-top:12px;font-size:14px;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px}
+.badge.tmp{background:light-dark(#e8ecf3,#2a3354);color:light-dark(#4a5570,#b8c0d8)}
+.warn{margin:0;padding:12px 26px;font-size:14px;background:light-dark(#f2f4f8,#1a2240);border-bottom:1px solid var(--line);color:var(--mute)}
+h2.sec{font-size:20px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:border-color .15s}
+.card:hover{border-color:var(--navy)}
+.card .code{font-size:13px;color:var(--mute)}.card .t{font-size:18px;font-weight:700;line-height:1.35}
+.card .m{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:light-dark(#fdf1dc,#4a3a1a);color:light-dark(#8a5a00,#f2c879);font-weight:500}
+.empty{color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center}
+.hit{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;text-decoration:none;display:block}
+.hit:hover{border-color:var(--navy)}
+.hit .t{font-weight:700}.hit .s{font-size:14px;color:var(--mute);margin-top:4px}
+mark{background:light-dark(#ffe29a,#7a5b12);color:inherit;border-radius:3px;padding:0 2px}
+</style>
+
+<style>
+.doc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dh{background:var(--navy2);padding:22px 26px}
+.dh .crumb{font-size:13px;color:var(--mute)}.dh .crumb a{text-decoration:none}
+.dh h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:6px 0 14px;letter-spacing:-.02em}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;margin:0}
+.meta div{font-size:14px}.meta dt{color:var(--mute);font-size:12px}.meta dd{margin:0;font-weight:500}
+.apx{border-bottom:1px solid var(--line);padding:16px 26px;background:light-dark(#fbfaf6,#1c2340)}
+.apx h2{font-size:15px;margin:0 0 10px}
+.apx ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.apx li a,.apx li span{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:8px;border:1px solid var(--line);text-decoration:none;font-size:14px;min-height:44px;background:var(--card)}
+.apx li a:hover{border-color:var(--navy)}
+.apx li span{color:var(--mute)}
+.apx li b{flex:none;font-size:12px;background:var(--navy);color:#fff;border-radius:6px;padding:1px 7px}
+.apx .ft{font-size:12px;color:var(--mute);margin:10px 0 0}
+.toc{padding:14px 26px;border-bottom:1px solid var(--line);display:flex;gap:6px;flex-wrap:wrap}
+.toc a{font-size:13px;text-decoration:none;padding:4px 10px;border-radius:99px;background:var(--navy2)}
+.body{padding:8px 26px 30px;max-width:900px}
+.body h3{font-size:18px;margin:28px 0 8px;padding-left:12px;border-left:4px solid var(--navy)}
+:root[data-theme=dark] .body h3{border-left-color:var(--acc)}
+.body p{margin:4px 0}
+.body p.n{padding-left:calc(var(--v)*1.6em + 2.2em);text-indent:-2.2em}
+.body p.n .l{display:inline-block;min-width:2.2em;text-indent:0;font-weight:500}
+.body table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:14px}
+.body td{border:1px solid var(--line);padding:7px 9px;vertical-align:top;white-space:pre-line}
+.body tr:first-child td{background:var(--navy2);font-weight:700;text-align:center}
+.box{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:light-dark(#f7f8fb,#141b33);font-size:15px}
+.body img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;margin:8px 0}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:10px;text-decoration:none;color:var(--mute);font-size:14px}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,Q='';
+const main=$('#main');
+const date=v=>!v||/^0+\.\s*0+\.\s*0+\.?$/.test(v.trim())?'미정':v;
+const txtOf=r=>r.blocks.map(b=>b.t==='tbl'?b.rows.map(rw=>rw.map(c=>c.x).join(' ')).join(' '):b.t==='box'?b.x.join(' '):b.t==='img'?'':((b.l||'')+' '+b.x)).join('\n');
+const hl=(s,q)=>{s=esc(s);if(!q)return s;const k=esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return s.replace(new RegExp(k,'gi'),m=>'<mark>'+m+'</mark>')};
+function side(cur){
+  $('#chs').innerHTML=D.chapters.map((c,i)=>{const n=D.regs.filter(r=>r.ch===i+1).length;return `<li><a href="#ch-${i+1}" class="${cur===i+1?'on':''} ${n?'':'none'}"><span>${i+1}장 ${esc(c)}</span><em>${n||''}</em></a></li>`}).join('');
+}
+const card=r=>`<a class="card" href="#${r.id}"><span class="code">${esc(r.meta['문서번호']||r.code)}</span><span class="t">${esc(r.title)}</span><span class="m">${r.dept?`<span>주관 ${esc(r.dept)}</span>`:''}${r.apx.length?`<span>부록 ${r.apx.length}종</span>`:''}${r.status?`<span class="badge ${r.status==='임시'?'tmp':''}">${esc(r.status)}</span>`:''}</span></a>`;
+function home(){
+  side(0);
+  const chN=new Set(D.regs.map(r=>r.ch)).size, tmp=D.regs.filter(r=>r.status==='임시').length;
+  main.innerHTML=`<section class="hero"><div><p class="eye">CLASS HOSPITAL</p><h1>클래스병원 규정,<br><em>한곳에서</em> 찾아보세요</h1><p class="d">인증기준 장별로 정리된 병원 규정을 읽고, 업무에 쓰는 부록 서식을 내려받을 수 있습니다.</p>
+  <div class="stats"><div><b>${D.regs.length}</b><span>등록 규정</span></div><div><b>${chN}</b><span>인증기준 장</span></div><div><b>${esc(D.updated)}</b><span>최종 갱신</span></div></div></div>
+  <div class="emb"><img src="img/logo.png" alt="클래스병원 로고" width="220" height="220"></div></section>
+  <ol class="steps"><li><b>찾기</b>위 검색창에 규정명이나 낱말 입력</li><li><b>읽기</b>규정을 눌러 본문 열람</li><li><b>내려받기</b>본문 위 부록 칸에서 서식 받기</li></ol>
+  ${tmp?`<p class="notice"><span class="badge tmp">임시</span> 표시 규정 ${tmp}건은 드라이브 원본을 옮겨 둔 것입니다. 완성본이 나오면 바뀝니다.</p>`:''}
+  <h2 class="sec">등록된 규정 ${D.regs.length}건</h2>${D.chapters.map((c,i)=>{const rs=D.regs.filter(r=>r.ch===i+1);return rs.length?`<h3 class="chh"><a href="#ch-${i+1}">${i+1}장 ${esc(c)}</a></h3><div class="grid">${rs.map(card).join('')}</div>`:''}).join('')}`;
+}
+function chapter(n){
+  side(n);const rs=D.regs.filter(r=>r.ch===n);
+  main.innerHTML=`<h2 class="sec" style="margin-top:0">${n}장 ${esc(D.chapters[n-1])}</h2>`+(rs.length?`<div class="grid">${rs.map(card).join('')}</div>`:`<p class="empty">이 장에 등록된 규정이 아직 없습니다.</p>`);
+}
+function search(q){
+  side(0);const ql=q.toLowerCase();
+  const hits=D.regs.map(r=>{const t=txtOf(r);const i=t.toLowerCase().indexOf(ql);const inT=r.title.toLowerCase().includes(ql);if(i<0&&!inT)return null;
+    const lines=t.split('\n').filter(l=>l.toLowerCase().includes(ql)).slice(0,3);return {r,lines,n:t.toLowerCase().split(ql).length-1}}).filter(Boolean);
+  main.innerHTML=`<h2 class="sec" style="margin-top:0">‘${esc(q)}’ 검색 결과 ${hits.length}건</h2>`+(hits.length?hits.map(h=>`<a class="hit" href="#${h.r.id}"><div class="t">${hl(h.r.title,q)} <span class="code" style="font-weight:400;color:var(--mute);font-size:13px">${esc(h.r.meta['문서번호']||'')} · ${h.n}곳</span></div>${h.lines.map(l=>`<div class="s">${hl(l.length>140?l.slice(0,140)+'…':l,q)}</div>`).join('')}</a>`).join(''):`<p class="empty">찾는 낱말이 들어간 규정이 없습니다. 다른 낱말로 찾아보세요.</p>`);
+}
+function reader(r){
+  side(r.ch);let si=0;const heads=[];
+  const body=r.blocks.map(b=>{
+    if(b.t==='h'){const id='s'+(si++);heads.push([id,b.x]);return `<h3 id="${r.id}-${id}">${hl(b.x,Q)}</h3>`}
+    if(b.t==='p')return b.l?`<p class="n" style="--v:${b.v||0}"><span class="l">${esc(b.l)}</span>${hl(b.x,Q)}</p>`:`<p>${hl(b.x,Q)}</p>`;
+    if(b.t==='box')return `<div class="box">${b.x.map(l=>hl(l,Q)).join('<br>')}</div>`;
+    if(b.t==='img')return `<img src="${esc(b.src)}" alt="${esc(r.title)} 그림" loading="lazy">`;
+    if(b.t==='tbl')return `<div class="scroll"><table>${b.rows.map(rw=>`<tr>${rw.filter(c=>!c.skip).map(c=>`<td${c.c>1?` colspan="${c.c}"`:''}${c.rs>1?` rowspan="${c.rs}"`:''}>${hl(c.x,Q)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    return '';}).join('');
+  const link=a=>a.link||r.folder;
+  const apx=r.apx.length?`<section class="apx"><h2>부록 서식 내려받기</h2><ul>${r.apx.map(a=>link(a)&&/^https:\/\//.test(link(a))?`<li><a href="${esc(link(a))}" target="_blank" rel="noopener"><b>${esc(a.no)}</b>${esc(a.name)}</a></li>`:`<li><span><b>${esc(a.no)}</b>${esc(a.name)} · 파일 준비 중</span></li>`).join('')}</ul><p class="ft">서식은 구글 드라이브에서 열립니다. 드라이브 화면의 다운로드 버튼으로 내려받아 쓰세요.</p></section>`:'';
+  const m=r.meta;
+  main.innerHTML=`<a class="back" href="#ch-${r.ch}">← ${r.ch}장 ${esc(D.chapters[r.ch-1])}</a><article class="doc"><header class="dh"><div class="crumb">${esc(m['문서번호']||'')} ${r.status?`<span class="badge ${r.status==='임시'?'tmp':''}">${esc(r.status)}</span>`:''}</div><h1>${esc(r.title)}</h1>
+  <dl class="meta"><div><dt>주관부서</dt><dd>${esc(r.dept||'-')}</dd></div><div><dt>관련부서</dt><dd>${esc(m['관련부서']||'-')}</dd></div><div><dt>제정일</dt><dd>${esc(date(m['제정일']))}</dd></div><div><dt>최종개정일</dt><dd>${esc(date(m['최종개정일']))}</dd></div><div><dt>검토주기</dt><dd>${esc(/^0/.test(m['검토주기']||'')?'미정':m['검토주기']||'-')}</dd></div></dl></header>
+  ${r.status==='임시'?'<p class="warn">드라이브에 있는 원본을 그대로 옮긴 임시본입니다. 표와 그림 모양이 원본과 다를 수 있고, 완성본(PDF)이 나오면 바뀝니다.</p>':''}${apx}<nav class="toc" aria-label="목차">${heads.map(([id,t])=>`<a href="#${r.id}" data-go="${r.id}-${id}">${esc(t)}</a>`).join('')}</nav><div class="body">${body}</div></article>`;
+  main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'})}));
+  if(Q){const mk=main.querySelector('.body mark');mk&&setTimeout(()=>mk.scrollIntoView({block:'center'}),50)}
+}
+function route(){
+  if(!D)return;const h=location.hash.slice(1);
+  const r=D.regs.find(x=>x.id===h);
+  if(r)reader(r);else if(/^ch-\d+$/.test(h)){Q='';chapter(+h.slice(3))}else if(h==='find'&&Q)search(Q);else{Q='';home()}
+  if(!r)window.scrollTo(0,0);else if(!Q)window.scrollTo(0,0);
+}
+$('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;Q=q;if(location.hash==='#find')search(q);else location.hash='find'});
+window.addEventListener('hashchange',route);
+main.innerHTML='<p class="empty">규정을 불러오는 중입니다…</p>';
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('#upd').textContent=d.updated;route()}).catch(()=>{main.innerHTML='<p class="empty">규정 목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+}
+</script>
+</body>
+</html>
