@@ -175,7 +175,7 @@ function route(){
 $('#sf').addEventListener('submit',e=>{e.preventDefault();const q=$('#q').value.trim();if(!q)return;Q=q;if(location.hash==='#find')search(q);else location.hash='find'});
 window.addEventListener('hashchange',route);
 main.innerHTML='<p class="empty">규정을 불러오는 중입니다…</p>';
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;$('#upd').textContent=d.updated;route()}).catch(()=>{main.innerHTML='<p class="empty">규정 목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;$('#upd').textContent=d.updated;route()}).catch(()=>{main.innerHTML='<p class="empty">규정 목록을 불러오지 못했습니다. 새로고침해 주세요.</p>'});
 }
 </script>
 </body>
