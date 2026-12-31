@@ -89,6 +89,7 @@ mark{background:light-dark(#ffe29a,#7a5b12);color:inherit;border-radius:3px;padd
 .dh{background:var(--navy2);padding:22px 26px}
 .dh .crumb{font-size:13px;color:var(--mute)}.dh .crumb a{text-decoration:none}
 .dh h1{font-size:clamp(24px,3.2vw,34px);line-height:1.15;margin:6px 0 14px;letter-spacing:-.02em}
+.pdfb{display:inline-flex;align-items:center;min-height:40px;margin:0 0 14px;padding:0 16px;border-radius:8px;background:var(--navy);color:#fff;text-decoration:none;font-size:14px;font-weight:500}.pdfb:hover{background:#0f1b3d}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 16px;margin:0}
 .meta div{font-size:14px}.meta dt{color:var(--mute);font-size:12px}.meta dd{margin:0;font-weight:500}
 .apx{border-bottom:1px solid var(--line);padding:16px 26px;background:light-dark(#fbfaf6,#1c2340)}
@@ -160,7 +161,7 @@ function reader(r){
   const link=a=>a.link||r.folder;
   const apx=r.apx.length?`<section class="apx"><h2>부록 서식 내려받기</h2><ul>${r.apx.map(a=>link(a)&&/^https:\/\//.test(link(a))?`<li><a href="${esc(link(a))}" target="_blank" rel="noopener"><b>${esc(a.no)}</b>${esc(a.name)}</a></li>`:`<li><span><b>${esc(a.no)}</b>${esc(a.name)} · 파일 준비 중</span></li>`).join('')}</ul><p class="ft">서식은 구글 드라이브에서 열립니다. 드라이브 화면의 다운로드 버튼으로 내려받아 쓰세요.</p></section>`:'';
   const m=r.meta;
-  main.innerHTML=`<a class="back" href="#ch-${r.ch}">← ${r.ch}장 ${esc(D.chapters[r.ch-1])}</a><article class="doc"><header class="dh"><div class="crumb">${esc(m['문서번호']||'')} ${r.status?`<span class="badge ${r.status==='임시'?'tmp':''}">${esc(r.status)}</span>`:''}</div><h1>${esc(r.title)}</h1>
+  main.innerHTML=`<a class="back" href="#ch-${r.ch}">← ${r.ch}장 ${esc(D.chapters[r.ch-1])}</a><article class="doc"><header class="dh"><div class="crumb">${esc(m['문서번호']||'')} ${r.status?`<span class="badge ${r.status==='임시'?'tmp':''}">${esc(r.status)}</span>`:''}</div><h1>${esc(r.title)}</h1>${r.pdf?`<a class="pdfb" href="${esc(r.pdf)}" target="_blank" rel="noopener">원본 PDF 보기</a>`:''}
   <dl class="meta"><div><dt>주관부서</dt><dd>${esc(r.dept||'-')}</dd></div><div><dt>관련부서</dt><dd>${esc(m['관련부서']||'-')}</dd></div><div><dt>제정일</dt><dd>${esc(date(m['제정일']))}</dd></div><div><dt>최종개정일</dt><dd>${esc(date(m['최종개정일']))}</dd></div><div><dt>검토주기</dt><dd>${esc(/^0/.test(m['검토주기']||'')?'미정':m['검토주기']||'-')}</dd></div></dl></header>
   ${r.status==='임시'?'<p class="warn">드라이브에 있는 원본을 그대로 옮긴 임시본입니다. 표와 그림 모양이 원본과 다를 수 있고, 완성본(PDF)이 나오면 바뀝니다.</p>':''}${apx}<nav class="toc" aria-label="목차">${heads.map(([id,t])=>`<a href="#${r.id}" data-go="${r.id}-${id}">${esc(t)}</a>`).join('')}</nav><div class="body">${body}</div></article>`;
   main.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.dataset.go)?.scrollIntoView({behavior:'smooth'})}));
